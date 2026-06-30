@@ -1,0 +1,57 @@
+.focus-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+body.is-focused .focus-overlay {
+  opacity: 0.88;
+  pointer-events: auto;
+}
+
+body.is-focused .task-row {
+  transition: opacity var(--dur-med) var(--ease-out), filter var(--dur-med) var(--ease-out);
+}
+
+body.is-focused .task-row:not(.is-focus-target):not(.is-focus-ancestor) {
+  opacity: 0.15;
+  filter: blur(1px);
+}
+
+.task-row.is-focus-target {
+  position: relative;
+  z-index: 60;
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 1px var(--coral-soft), 0 8px 32px var(--shadow-color);
+  border-radius: var(--radius-md);
+}
+
+.task-row.is-focus-target .task-dot {
+  box-shadow: 0 0 0 4px var(--coral-soft), 0 0 16px var(--coral-glow);
+}
+
+.focus-exit-hint {
+  position: fixed;
+  bottom: var(--space-5);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  padding: var(--space-2) var(--space-4);
+  border-radius: 20px;
+  z-index: 70;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+body.is-focused .focus-exit-hint {
+  opacity: 1;
+}

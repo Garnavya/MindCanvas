@@ -1,0 +1,74 @@
+/* ===== Design Tokens ===== */
+
+:root {
+  /* Type */
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Accent (shared across themes) */
+  --coral: #ff7a5c;
+  --coral-soft: #ff7a5c33;
+  --coral-glow: #ff7a5c66;
+  --urgent: #ff4d4d;
+  --urgent-soft: #ff4d4d33;
+  --urgent-glow: #ff4d4d77;
+
+  /* Tag palette */
+  --tag-1: #ff7a5c; /* coral */
+  --tag-2: #6fb8ff; /* sky */
+  --tag-3: #9b8cff; /* violet */
+  --tag-4: #6fdc9e; /* mint */
+  --tag-5: #ffd166; /* amber */
+  --tag-6: #ff8cc8; /* pink */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drift: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur-med: 280ms;
+  --dur-slow: 600ms;
+}
+
+/* ===== Dark theme (default) ===== */
+[data-theme="dark"] {
+  --bg: #15161a;
+  --surface: #1d1f25;
+  --surface-raised: #23252c;
+  --border: #2a2d35;
+  --border-soft: #2a2d3580;
+  --text: #e8e6e3;
+  --text-muted: #8b8d96;
+  --text-faint: #54565f;
+  --thread-line: #34363f;
+  --thread-line-active: #54565f;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Light theme ===== */
+[data-theme="light"] {
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --border: #e3e1dc;
+  --border-soft: #e3e1dc80;
+  --text: #1a1a1a;
+  --text-muted: #767870;
+  --text-faint: #b3b1aa;
+  --thread-line: #e3e1dc;
+  --thread-line-active: #c9c7c0;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+}

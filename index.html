@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thread — Tasks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/task.css" />
+<link rel="stylesheet" href="css/sidebar.css" />
+<link rel="stylesheet" href="css/quickcapture.css" />
+<link rel="stylesheet" href="css/focus.css" />
+</head>
+<body data-theme="dark">
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__brand-row">
+        <div class="sidebar__brand">
+          <span class="brand__dot"></span>
+          <span class="brand__name">Thread</span>
+        </div>
+        <button class="sidebar__theme-toggle" id="themeToggle" title="Toggle light / dark">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar__section">
+        <div class="sidebar__label">Views</div>
+        <nav class="sidebar__nav">
+          <button class="nav-item is-active" data-filter="all">
+            <span class="nav-item__dot dot--all"></span> All tasks
+          </button>
+          <button class="nav-item" data-filter="today">
+            <span class="nav-item__dot dot--today"></span> Due today
+          </button>
+          <button class="nav-item" data-filter="overdue">
+            <span class="nav-item__dot dot--overdue"></span> Overdue
+          </button>
+          <button class="nav-item" data-filter="completed">
+            <span class="nav-item__dot dot--completed"></span> Completed
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar__section">
+        <div class="sidebar__label">Tags</div>
+        <nav class="sidebar__nav" id="tagList">
+          <!-- populated by JS -->
+        </nav>
+      </div>
+
+      <div class="sidebar__footer">
+        <kbd>/</kbd> quick add &nbsp;·&nbsp; <kbd>Tab</kbd> nest &nbsp;·&nbsp; <kbd>Esc</kbd> close
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="main__header">
+        <h1 class="main__title" id="viewTitle">All tasks</h1>
+        <p class="main__subtitle" id="viewSubtitle">Every node, in order.</p>
+      </header>
+
+      <div class="composer">
+        <span class="composer__dot"></span>
+        <input type="text" id="composerInput" class="composer__input" placeholder="Add a task and press Enter…" autocomplete="off" />
+      </div>
+
+      <div class="task-list" id="taskList">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-state__dot"></span>
+        <p>Nothing here yet.</p>
+        <p class="empty-state__hint">Add a task above, or press <kbd>/</kbd> from anywhere.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Quick capture overlay -->
+  <div class="quickcapture" id="quickcapture" hidden>
+    <div class="quickcapture__panel">
+      <span class="quickcapture__dot"></span>
+      <input type="text" id="quickcaptureInput" class="quickcapture__input" placeholder="Quick add a task…" autocomplete="off" />
+      <span class="quickcapture__hint">Enter to add · Esc to cancel</span>
+    </div>
+  </div>
+
+  <!-- Focus mode overlay -->
+  <div class="focus-overlay" id="focusOverlay" hidden></div>
+  <div class="focus-exit-hint">Press <kbd>Esc</kbd> to exit focus</div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

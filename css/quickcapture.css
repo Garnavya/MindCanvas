@@ -1,0 +1,56 @@
+.quickcapture {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14vh;
+  z-index: 100;
+  animation: fade-in var(--dur-fast) var(--ease-out);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.quickcapture__panel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(560px, 90vw);
+  background: var(--surface-raised);
+  border: 1px solid var(--coral);
+  box-shadow: 0 12px 40px var(--shadow-color), 0 0 0 4px var(--coral-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  animation: rise-in var(--dur-med) var(--ease-out);
+}
+
+@keyframes rise-in {
+  from { transform: translateY(-12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.quickcapture__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 10px var(--coral-glow);
+  flex-shrink: 0;
+}
+
+.quickcapture__input {
+  flex: 1;
+  font-size: 16px;
+}
+
+.quickcapture__hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
